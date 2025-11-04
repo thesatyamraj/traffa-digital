@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Traffa Digital</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <nav class="navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#booking">Book Appointment</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+  <a href="http://localhost:3001/admin" target="_blank" style="color:#fff;background:#1c64f2;padding:6px 16px;border-radius:5px;margin-left:10px;font-weight:bold;">
+    Go to Admin Dashboard
+  </a>
+</li>
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="hero-logo-section" id="home">
+    <div class="container">
+      <div class="hero-logo-content">
+        <div class="hero-logo">
+          <img src="marko-logo.jpg" alt="Traffa Digital Logo" class="hero-logo-img"/>
+        </div>
+        <div class="hero-logo-text">
+          <h1>TRAFFA DIGITAL</h1>
+          <p>Creative Agency</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Leading Digital Marketing Solutions in Patna</h1>
+        <p class="hero-description">From stunning websites to powerful marketing campaigns, we help businesses in Patna dominate the digital landscape with data-driven strategies and creative solutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services-section">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>Website Development</h3>
+          <p>We build stunning, fast, SEO-ready websites that convert visitors into customers.</p>
+          <button class="whatsapp-btn" onclick="redirectWhatsapp('I want Website Development!')"><i class="fab fa-whatsapp"></i> Get Quote</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>App Development</h3>
+          <p>Engage users on the go with custom, high-performance Android & iOS mobile applications.</p>
+          <button class="whatsapp-btn" onclick="redirectWhatsapp('I want App Development!')"><i class="fab fa-whatsapp"></i> Get Quote</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-search"></i></div>
+          <h3>SEO Optimization</h3>
+          <p>Dominate search engine rankings in Patna and attract high-quality organic traffic to your site.</p>
+          <button class="whatsapp-btn" onclick="redirectWhatsapp('I want SEO Optimization!')"><i class="fab fa-whatsapp"></i> Get Quote</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>Graphic Design</h3>
+          <p>Compelling visuals for social media, brochures, and more.</p>
+          <button class="whatsapp-btn" onclick="redirectWhatsapp('I need Graphic Design!')"><i class="fab fa-whatsapp"></i> Get Quote</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-star"></i></div>
+          <h3>Logo & Brand Design</h3>
+          <p>Create a memorable brand identity that stands out from the competition.</p>
+          <button class="whatsapp-btn" onclick="redirectWhatsapp('I want Logo & Brand Design!')"><i class="fab fa-whatsapp"></i> Get Quote</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fab fa-facebook"></i></div>
+          <h3>Meta Ads</h3>
+          <p>Reach ideal customers on Facebook & Instagram with targeted campaigns.</p>
+          <button class="whatsapp-btn" onclick="redirectWhatsapp('I want Meta Ads!')"><i class="fab fa-whatsapp"></i> Get Quote</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fab fa-google"></i></div>
+          <h3>Google Ads</h3>
+          <p>Expert-managed PPC campaigns for instant, qualified leads.</p>
+          <button class="whatsapp-btn" onclick="redirectWhatsapp('I want Google Ads!')"><i class="fab fa-whatsapp"></i> Get Quote</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="booking-section">
+    <div class="container">
+      <div class="booking-container">
+        <div class="progress-steps">
+          <div class="step active" id="stepIndicator1">
+            <div class="step-number">1</div>
+            <div class="step-label">Select Date & Time</div>
+          </div>
+          <div class="step" id="stepIndicator2">
+            <div class="step-number">2</div>
+            <div class="step-label">Your Information</div>
+          </div>
+          <div class="step" id="stepIndicator3">
+            <div class="step-number">3</div>
+            <div class="step-label">Confirmation</div>
+          </div>
+        </div>
+
+        <div class="booking-step" id="step1">
+          <h2 class="step-title">Choose Your Preferred Date & Time</h2>
+          <div class="datetime-selection">
+            <div class="calendar-container">
+              <div class="calendar-header">
+                <button class="nav-btn" id="prevMonth">&lt;</button>
+                <h3 class="current-month" id="currentMonth"></h3>
+                <button class="nav-btn" id="nextMonth">&gt;</button>
+              </div>
+              <div class="calendar-grid" id="calendar"></div>
+            </div>
+            <div class="time-slots-container">
+              <h3 class="time-slots-title">Available Time Slots</h3>
+              <p class="selected-date-info" id="selectedDateInfo">Please select a date first</p>
+              <div class="time-slots" id="timeSlots"></div>
+            </div>
+          </div>
+          <div class="step-actions">
+            <div></div>
+            <button class="btn btn-primary" id="step1Next" disabled>Next: Enter Details <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div class="booking-step hidden" id="step2">
+          <h2 class="step-title">Your Information</h2>
+          <form class="booking-form" id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName"><i class="fas fa-user"></i> Full Name *</label>
+                <input type="text" id="customerName" name="name" required />
+                <div class="error-message" id="nameError"></div>
+              </div>
+              <div class="form-group">
+                <label for="customerEmail"><i class="fas fa-envelope"></i> Email Address *</label>
+                <input type="email" id="customerEmail" name="email" required />
+                <div class="error-message" id="emailError"></div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerPhone"><i class="fas fa-phone"></i> Phone Number *</label>
+                <input type="tel" id="customerPhone" name="phone" required />
+                <div class="error-message" id="phoneError"></div>
+              </div>
+              <div class="form-group">
+                <label for="customerCompany"><i class="fas fa-building"></i> Company (Optional)</label>
+                <input type="text" id="customerCompany" name="company" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="serviceType"><i class="fas fa-cog"></i> Service Needed *</label>
+                <select id="serviceType" name="service" required>
+                  <option value="">Select a service...</option>
+                  <option value="seo">SEO Optimization</option>
+                  <option value="web-design">Web Design & Development</option>
+                  <option value="social-media">Social Media Marketing</option>
+                  <option value="ppc">Google Ads & PPC</option>
+                  <option value="content">Content Marketing</option>
+                  <option value="other">Other/Consultation</option>
+                </select>
+                <div class="error-message" id="serviceError"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="customerMessage"><i class="fas fa-comment"></i> Your Request *</label>
+              <textarea id="customerMessage" name="message" required></textarea>
+              <div class="error-message" id="messageError"></div>
+            </div>
+          </form>
+          <div class="step-actions">
+            <button class="btn btn-secondary" id="step2Back"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="step2Next">Review Booking <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div class="booking-step hidden" id="step3">
+          <h2 class="step-title">Confirm Your Appointment</h2>
+          <div class="confirmation-details">
+            <div class="appointment-summary">
+              <div class="summary-item">
+                <i class="fas fa-calendar"></i>
+                <div class="summary-content">
+                  <strong>Date & Time</strong>
+                  <span id="confirmDateTime">Not selected</span>
+                </div>
+              </div>
+              <div class="summary-item">
+                <i class="fas fa-user"></i>
+                <div class="summary-content">
+                  <strong>Contact Person</strong>
+                  <span id="confirmName">-</span>
+                  <span id="confirmEmail">-</span>
+                  <span id="confirmPhone">-</span>
+                </div>
+              </div>
+              <div class="summary-item">
+                <i class="fas fa-cog"></i>
+                <div class="summary-content">
+                  <strong>Service</strong>
+                  <span id="confirmService">-</span>
+                </div>
+              </div>
+            </div>
+            <div class="confirmation-notice">
+              <i class="fas fa-info-circle"></i>
+              <p>By confirming this appointment, you agree to receive a WhatsApp message with booking details. Our team will contact you soon.</p>
+            </div>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-secondary" id="step3Back"><i class="fas fa-arrow-left"></i> Back to Edit</button>
+            <button class="btn btn-success" id="confirmBooking"><i class="fas fa-check"></i> Confirm Appointment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="success-modal hidden" id="successModal">
+      <div class="modal-content">
+        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>Appointment Booked Successfully!</h2>
+        <p>Thank you for choosing Traffa Digital. We've sent you a WhatsApp confirmation and will contact you soon.</p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="closeModal">Close</button>
+          <button class="btn btn-secondary" id="newBooking">Book Another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <div class="contact-grid">
+        <div class="contact-card" onclick="window.open('tel:919288395556')">
+          <i class="fas fa-phone"></i><strong>Phone</strong>
+          <span>+91 9288395556</span>
+        </div>
+        <div class="contact-card" onclick="window.open('mailto:traffadigital@traffadigital.com')">
+          <i class="fas fa-envelope"></i> <strong>Email</strong>
+          <span>traffadigital@traffadigital.com</span>
+        </div>
+        <div class="contact-card" onclick="redirectWhatsapp('Hello, I want to talk to Traffa Digital!')">
+          <i class="fab fa-whatsapp"></i> <strong>WhatsApp</strong>
+          <span>Chat with us now</span>
+        </div>
+        <div class="contact-card" onclick="window.open('https://www.instagram.com/traffa.digital', '_blank')">
+          <i class="fab fa-instagram"></i> <strong>Instagram</strong>
+          <span>@traffa.digital</span>
+        </div>
+        <div class="contact-card" onclick="window.open('https://www.facebook.com/people/Traffa-Digital/61577282731986', '_blank')">
+          <i class="fab fa-facebook"></i> <strong>Facebook</strong>
+          <span>Traffa Digital</span>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-map-marker-alt"></i> <strong>Address</strong>
+          <span>House No.-11, Gayatri Nagar, Kankarbagh, Patna-800020</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    function redirectWhatsapp(msg) {
+      window.open('https://api.whatsapp.com/send?phone=919288395556&text=' + encodeURIComponent(msg), '_blank');
+    }
+  </script>
+</body>
+</html>
