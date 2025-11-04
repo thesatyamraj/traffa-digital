@@ -1,0 +1,74 @@
+# ===============================
+# Traffa Digital Agency GitIgnore
+# ===============================
+
+# --- macOS System Files ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# --- Node.js Dependencies ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# --- Environment Variables ---
+.env
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+
+# --- Build & Distribution Files ---
+dist/
+build/
+coverage/
+.cache/
+.next/
+out/
+
+# --- Logs ---
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Editor & IDE Configs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.bak
+
+# --- Temporary Files ---
+*.tmp
+*.temp
+*.pid
+*.seed
+*.pid.lock
+
+# --- Test Reports ---
+coverage/
+*.lcov
+
+# --- OS Generated Files ---
+Desktop.ini
+Thumbs.db
+
+# --- Optional: Ignore uploaded assets or cache ---
+uploads/
+cache/
+public/uploads/
+temp/
+
